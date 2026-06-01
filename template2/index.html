@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Bby! ❤️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Quicksand', sans-serif; background-color: #0f172a; margin: 0; overflow: hidden; color: white; }
+        .font-handwriting { font-family: 'Dancing Script', cursive; }
+        
+        .page-container { display: none; min-height: 100vh; width: 100%; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 1.5rem; position: relative; z-index: 10; overflow-y: auto; }
+        .active { display: flex; animation: fadeIn 0.6s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .envelope-wrapper { perspective: 1000px; cursor: pointer; transform: scale(0.9); }
+        @media (min-width: 768px) { .envelope-wrapper { transform: scale(1.1); } }
+        .envelope { position: relative; width: 300px; height: 200px; background: #ff4d4d; border-radius: 0 0 10px 10px; box-shadow: 0 10px 30px rgba(255,0,0,0.2); }
+        .flap { position: absolute; top: 0; width: 0; height: 0; border-left: 150px solid transparent; border-right: 150px solid transparent; border-top: 110px solid #cc0000; transform-origin: top; z-index: 30; }
+        .card-inner { position: absolute; bottom: 5px; left: 10px; right: 10px; height: 185px; background: #fff5f5; border-radius: 5px; z-index: 20; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 20px; }
+        
+        .bg-stripes { background: repeating-linear-gradient(45deg, #cc0000, #cc0000 10px, #ff4d4d 10px, #ff4d4d 20px); }
+        .animate-float { animation: floating 4s ease-in-out infinite; }
+        @keyframes floating { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-15px); } }
+
+        .cd-rotate { animation: spin 4s linear infinite; animation-play-state: paused; }
+        .playing .cd-rotate { animation-play-state: running; }
+        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+        .music-note { position: absolute; font-size: 24px; color: white; pointer-events: none; z-index: 100; }
+        .custom-scroll::-webkit-scrollbar { width: 4px; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #991b1b; border-radius: 10px; }
+
+        .gallery-card { background: #fff9f0; padding: 10px; border-radius: 10px; box-shadow: 0 20px 40px rgba(0,0,0,0.3); transform: rotate(-1deg); max-width: 90%; width: 320px; }
+        .gallery-img { width: 100%; height: 300px; object-fit: cover; border-radius: 5px; border: 4px solid white; }
+
+        .game-flower { position: absolute; font-size: 40px; cursor: pointer; user-select: none; z-index: 100; transition: transform 0.2s; }
+        .game-flower:active { transform: scale(1.5); }
+    </style>
+</head>
+<body>
+
+    <audio id="audioStart" src="milikmu.mp3" loop></audio>
+    <audio id="audioMain" src="song.mp3" loop></audio>
+
+    <!-- 1. LANDING PAGE -->
+    <div id="landing" class="page-container active bg-slate-900">
+        <div class="envelope-wrapper" onclick="openMessage()">
+            <div id="envelope" class="envelope flex items-center justify-center">
+                <div id="flap" class="flap"></div>
+                <div id="card" class="card-inner shadow-xl p-4"><p class="text-[10px] font-bold text-red-500 uppercase tracking-widest">Tap to see message</p></div>
+                <div id="seal" class="absolute z-40 bg-white rounded-full p-3 shadow-lg flex items-center justify-center" style="top: 50%; transform: translateY(-50%);"><span class="text-red-500 text-2xl">❤️</span></div>
+            </div>
+        </div>
+        <p class="text-white/50 mt-12 text-sm animate-pulse text-center px-4">Click the envelope, bby...</p>
+    </div>
+
+    <!-- 2 & 3. BIRTHDAY CARD -->
+    <div id="content" class="page-container bg-stripes">
+        <div id="birthday-card" class="bg-[#fff9f0] w-full max-w-sm md:max-w-md p-6 md:p-8 rounded-xl border-[6px] border-red-800 shadow-2xl relative z-40">
+            <img id="balon-1" src="img/balon1.jpg" class="absolute w-24 md:w-32 opacity-0 z-10 animate-float" style="left: -40px; top: -400px;">
+            <img id="balon-2" src="img/balon2.jpg" class="absolute w-24 md:w-32 opacity-0 z-10 animate-float" style="right: -40px; top: -450px;">
+            <div class="absolute -top-6 left-1/2 -translate-x-1/2 bg-red-800 rounded-full p-4 border-4 border-[#fff9f0] z-50">❤️</div>
+            <div class="text-center pt-8">
+                <p class="text-xs font-bold mb-2 uppercase text-red-800/60">23 . 05 . 2026</p>
+                <h1 id="headline" class="font-handwriting text-4xl md:text-5xl text-red-800 mb-6 leading-tight">Happy Birthday Bby</h1>
+                <div id="photo-container" class="hidden flex justify-center mb-6"><div class="relative w-40 h-40 border-4 border-red-800 rounded-full overflow-hidden shadow-lg scale-0 transition-transform duration-700 bg-white"><img src="img/cowok.jpg" class="w-full h-full object-cover"></div></div>
+                <div id="default-icons" class="flex justify-center gap-4 mb-6 text-4xl">🎂💐</div>
+                <p class="text-red-800/80 text-sm italic mb-2">"Happy birthday to my favorite person ever 🤍"</p>
+                <p class="text-red-800/80 text-sm italic mb-6">"So lucky to love you and celebrate another year of your life."</p>
+                <div class="flex flex-col gap-3 items-center border-t-2 border-red-800/20 pt-6">
+                    <button id="showBoyBtn" onclick="showBirthdayBoy()" class="bg-red-800 text-white text-[10px] px-6 py-2 rounded-full font-bold uppercase tracking-widest shadow-lg hover:scale-105 transition-transform">Who is the birthday boy?</button>
+                    <button id="nextWishBtn" onclick="showPage('wish-screen')" class="hidden bg-red-600 text-white text-[10px] px-8 py-2 rounded-full font-bold uppercase tracking-widest animate-bounce">Next to Wish →</button>
+                </div>
+            </div>  
+        </div>
+    </div>
+
+    <!-- 4. WISH SCREEN -->
+    <div id="wish-screen" class="page-container bg-stripes">
+        <div class="bg-[#fff9f0] w-full max-w-sm md:max-w-md p-6 md:p-8 rounded-xl border-[6px] border-red-800 shadow-2xl">
+            <h2 class="font-handwriting text-3xl text-red-800 mb-4 border-b-2 border-red-800/10 pb-2">A Special Wish</h2>
+            <div class="custom-scroll max-h-[50vh] overflow-y-auto pr-2 text-red-800/90 text-sm leading-relaxed text-justify space-y-4">
+                <p>Happy birthday to the man who makes my world brighter 🤍</p>
+                <p>Today, the most special person in my life turns a year older.</p>
+                <p>I hope in this new age, you’ll always be surrounded by good things, your heart will always feel at peace, and everything you’re working hard for will slowly fall into place one by one.</p>
+                <p>I also want to say thank you so much for coming into my life.</p>
+                <p>Thank you for always being there for me, listening to all my random stories, and becoming the reason behind my smile every single day.</p>
+                <p>Having you is truly one of the best things that has ever happened to me.</p>
+                <p>And thank you to your mother for bringing such an amazing person into this world.</p>
+                <p>I’m so lucky to have you, baby.</p>
+                <p>I may not always be perfect, but one thing for sure, I’ll always try my best to stay and love you the way you deserve.</p>
+                <p>I hope you never feel alone, love.</p>
+                <p>Whenever the world gets too tiring for you, just come and hug me, because I’ll always be here to stay by your side and go through everything with you.</p>
+                <p class="font-bold italic text-center">
+                    Thank you for existing and making my world feel warmer.<br>
+                    I love you more than words could ever explain. 🤍
+                </p>
+            </div>
+            <button onclick="showPage('music-screen')" class="mt-6 bg-red-600 text-white px-8 py-2 rounded-full text-[10px] font-bold uppercase tracking-widest shadow-lg hover:scale-105 transition-transform">song remind about you →</button>
+        </div>
+    </div>
+
+    <!-- 5. SONGS REMIND OF YOU -->
+    <div id="music-screen" class="page-container bg-stripes overflow-hidden">
+        <h2 class="text-white font-handwriting text-4xl mb-12 drop-shadow-lg">Songs Remind of You 🎵</h2>
+        <div class="relative w-56 h-56 md:w-64 md:h-64 mx-auto mb-10">
+            <div id="cd-player" class="absolute inset-0 bg-zinc-900 rounded-full border-8 border-zinc-800 shadow-2xl cd-rotate">
+                <div class="absolute inset-4 rounded-full overflow-hidden border-2 border-zinc-700"><img src="img/song.jpg" class="w-full h-full object-cover"></div>
+                <div class="absolute inset-[44%] bg-stripes rounded-full border-4 border-zinc-900 z-10"></div>
+            </div>
+        </div>
+        <div class="fixed right-5 top-1/2 -translate-y-1/2 flex flex-col gap-4 bg-black/30 p-4 rounded-full backdrop-blur-md z-50">
+            <button onclick="toggleMusic()" class="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-lg text-red-600"><span id="playIcon">⏸️</span></button>
+        </div>
+        <p class="text-white/80 italic text-sm mb-6 px-4">"Every melody reminds me of you..."</p>
+        <button onclick="showPage('gallery-1')" class="bg-red-600 text-white px-8 py-2 rounded-full text-[10px] font-bold uppercase tracking-widest shadow-lg hover:scale-105 transition-transform">see our gallery→</button>
+    </div>
+
+    <!-- GALLERY HOOK -->
+    <div id="gallery-hook"></div>
+
+    <!-- Game Catch Bunga -->
+    <div id="game-screen" class="page-container bg-stripes">
+        <div class="z-50 text-center">
+            <h2 class="font-handwriting text-4xl mb-4">Catch the Flowers! 🌸</h2>
+            <p class="text-white/70 text-sm mb-2">Collect 5 flowers for the final surprise...</p>
+            <p class="text-2xl font-bold text-red-500">Score: <span id="game-score">0</span>/5</p>
+        </div>
+        <div id="game-area" class="absolute inset-0 overflow-hidden"></div>
+    </div>
+
+    <!-- Baru: Halaman Terakhir dengan Scrollable Letter -->
+    <div id="final-page" class="page-container bg-stripes">
+        <div class="bg-[#fff9f0] w-full max-w-sm md:max-w-md p-6 md:p-8 rounded-xl border-[6px] border-red-800 shadow-2xl text-red-800">
+            <div class="w-40 h-40 border-4 border-red-800 rounded-full overflow-hidden mx-auto mb-4 bg-white shadow-lg">
+                <img src="img/cowok2.jpg" class="w-full h-full object-cover">
+            </div>
+            <h2 class="font-handwriting text-3xl mb-4 border-b-2 border-red-800/10 pb-2 text-center">u did it! ❤️</h2>
+            
+            <!-- Letter Scrollable Area -->
+            <div class="custom-scroll max-h-[40vh] overflow-y-auto pr-2 text-red-800/90 text-sm leading-relaxed text-justify space-y-4 mb-6">
+                <p>"Hi bby"</p>
+                <p>"I just want to say that I love you so much, maybe more than I can express."</p>
+                <p>"I'm not good at putting words together because I'll express what I feel."</p>
+                <p>"One thing you should know, I will never leave you under any circumstances, unless you tell me to leave your life."</p>
+                <p>"Maybe I'm not perfect enough to be someone you can rely on."</p>
+                <p>"But if you're tired of your world and you need someone to talk to or just to listen, I'll always be here."</p>
+                <p>"Sorry if sometimes I'm annoying or I just worry too much, but I do it all because I truly care about you."</p>
+                <p>"I ask for whatever happens in our relationship."</p>
+                <p>"We will always fight together until everything is okay."</p>
+                <p class="font-bold text-center italic mt-4">
+                    I love you so much, bby, and I'm thankful every day that you're mine. 🤍
+                </p>
+            </div>
+
+            <button onclick="location.reload()" class="bg-red-800 text-white px-8 py-2 rounded-full text-[10px] font-bold uppercase tracking-widest shadow-lg hover:scale-105 transition-transform">Restart 🔄</button>
+        </div>
+    </div>
+
+    <template id="gallery-template">
+        <div class="page-container bg-stripes">
+            <div class="gallery-card">
+                <img class="gallery-img">
+                <p class="text-red-800 font-handwriting text-xl mt-4 gallery-caption"></p>
+            </div>
+            <div class="mt-8 flex gap-4">
+                <button class="nav-prev bg-white/10 px-6 py-2 rounded-full text-xs border border-white/20">Prev</button>
+                <button class="nav-next bg-red-600 px-8 py-2 rounded-full text-xs font-bold shadow-lg">Next</button>
+            </div>
+        </div>
+    </template>
+
+    <script>
+        const audioStart = document.getElementById('audioStart');
+        const audioMain = document.getElementById('audioMain');
+        let currentAudio = null;
+        let isMutedManual = false; 
+        let noteInterval;
+        let flowerInterval;
+        let score = 0;
+
+        const galleryData = [
+            { img: "img/page1.jpg", cap: "I love you so much 🥺💕" },
+            { img: "img/page2.jpg", cap: "You're so handsome 😍✨" },
+            { img: "img/page3.jpg", cap: "Don't get tired of me, bby! 🥺💔" },
+            { img: "img/page4.jpg", cap: "i love you so much bby! 💕🤍" },
+            { img: "img/page5.jpg", cap: "Happy Birthday to My Love! 🎉💖" },
+        ];
+
+        function setupGallery() {
+            const hook = document.getElementById('gallery-hook');
+            const temp = document.getElementById('gallery-template');
+            const total = galleryData.length;
+
+            galleryData.forEach((data, index) => {
+                const clone = temp.content.cloneNode(true);
+                const page = clone.querySelector('.page-container');
+                const img = clone.querySelector('.gallery-img');
+                
+                page.id = `gallery-${index + 1}`;
+                img.src = data.img; 
+                clone.querySelector('.gallery-caption').innerText = data.cap;
+                
+                clone.querySelector('.nav-prev').onclick = () => {
+                    if (index === 0) showPage(`gallery-${total}`);
+                    else showPage(`gallery-${index}`);
+                };
+
+                clone.querySelector('.nav-next').onclick = () => {
+                    if (index === total - 1) showPage('game-screen');
+                    else showPage(`gallery-${index + 2}`);
+                };
+                
+                hook.appendChild(clone);
+            });
+        }
+
+        function playTargetMusic(targetAudio) {
+            if (currentAudio && currentAudio !== targetAudio) {
+                currentAudio.pause();
+                currentAudio.currentTime = 0;
+            }
+            currentAudio = targetAudio;
+            if (!isMutedManual) {
+                currentAudio.play().catch(e => console.log("Play blocked"));
+                document.getElementById('playIcon').innerText = "⏸️";
+            }
+        }
+
+        function showPage(id) {
+            document.querySelectorAll('.page-container').forEach(p => p.classList.remove('active'));
+            const target = document.getElementById(id);
+            if(target) target.classList.add('active');
+            
+            if (id === 'content' || id === 'wish-screen') {
+                playTargetMusic(audioStart);
+            } 
+            else if (id === 'music-screen' || id.includes('gallery') || id === 'game-screen' || id === 'final-page') {
+                playTargetMusic(audioMain);
+                if (id === 'music-screen') {
+                    startMusicNotes();
+                    updateCDStatus();
+                }
+            }
+
+            if (id === 'game-screen') startGame();
+            else stopGame();
+
+            if (id === 'wish-screen' || id === 'final-page') {
+                confetti({ particleCount: 100, spread: 80, origin: { y: 0.5 } });
+            }
+        }
+
+        function toggleMusic() {
+            if (!currentAudio) return;
+            if (currentAudio.paused) {
+                currentAudio.play();
+                isMutedManual = false;
+                document.getElementById('playIcon').innerText = "⏸️";
+            } else {
+                currentAudio.pause();
+                isMutedManual = true;
+                document.getElementById('playIcon').innerText = "▶️";
+                clearInterval(noteInterval);
+            }
+            updateCDStatus();
+        }
+
+        function updateCDStatus() {
+            const cd = document.getElementById('music-screen');
+            if (currentAudio === audioMain && !currentAudio.paused) {
+                cd.classList.add('playing');
+            } else {
+                cd.classList.remove('playing');
+            }
+        }
+
+        function openMessage() {
+            gsap.timeline()
+                .to("#seal", { scale: 0, opacity: 0, duration: 0.4 })
+                .to("#flap", { rotateX: 180, duration: 0.5 })
+                .to("#card", { y: -150, zIndex: 50, duration: 0.6 })
+                .to("#landing", { display: "none", duration: 0.4 })
+                .call(() => showPage('content'));
+        }
+
+        function showBirthdayBoy() {
+            document.getElementById('headline').innerText = "Birthday Boy";
+            document.getElementById('default-icons').classList.add('hidden');
+            const pc = document.getElementById('photo-container');
+            pc.classList.remove('hidden');
+            setTimeout(() => pc.querySelector('div').classList.add('scale-100'), 50);
+            gsap.to("#balon-1", { opacity: 1, top: "25%", duration: 2, ease: "bounce.out" });
+            gsap.to("#balon-2", { opacity: 1, top: "30%", duration: 2.2, ease: "bounce.out", delay: 0.1 });
+            document.getElementById('showBoyBtn').classList.add('hidden');
+            document.getElementById('nextWishBtn').classList.remove('hidden');
+            confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+        }
+
+        function startMusicNotes() {
+            if (noteInterval) clearInterval(noteInterval);
+            noteInterval = setInterval(() => {
+                if(currentAudio && !currentAudio.paused) {
+                    const note = document.createElement('div');
+                    note.className = 'music-note';
+                    note.innerText = '🎵';
+                    note.style.left = (Math.random() * 80 + 10) + 'vw';
+                    note.style.bottom = '10%';
+                    document.body.appendChild(note);
+                    gsap.to(note, {
+                        y: -window.innerHeight,
+                        x: (Math.random() - 0.5) * 150,
+                        rotation: Math.random() * 360,
+                        opacity: 0,
+                        duration: 3 + Math.random() * 2,
+                        onComplete: () => note.remove()
+                    });
+                }
+            }, 300);
+        }
+
+        function startGame() {
+            score = 0;
+            document.getElementById('game-score').innerText = score;
+            flowerInterval = setInterval(createFlower, 800);
+        }
+
+        function stopGame() {
+            clearInterval(flowerInterval);
+            document.getElementById('game-area').innerHTML = '';
+        }
+
+        function createFlower() {
+            const area = document.getElementById('game-area');
+            const flower = document.createElement('div');
+            const icons = ['🌸', '🌹', '🌺', '🌻', '🌷'];
+            flower.className = 'game-flower';
+            flower.innerText = icons[Math.floor(Math.random() * icons.length)];
+            flower.style.left = Math.random() * 90 + 'vw';
+            flower.style.top = '-50px';
+            area.appendChild(flower);
+
+            gsap.to(flower, {
+                y: window.innerHeight + 100,
+                duration: 3 + Math.random() * 2,
+                ease: "none",
+                onComplete: () => flower.remove()
+            });
+
+            flower.onclick = (e) => {
+                score++;
+                document.getElementById('game-score').innerText = score;
+                confetti({ 
+                    particleCount: 20, 
+                    spread: 50, 
+                    origin: { x: e.clientX / window.innerWidth, y: e.clientY / window.innerHeight } 
+                });
+                flower.remove();
+                if (score >= 5) {
+                    stopGame();
+                    showPage('final-page');
+                }
+            };
+        }
+
+        setupGallery();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</body>
+</html>
